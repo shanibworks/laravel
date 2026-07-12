@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Laravel API Postman Testing",
+      "trigger": "PostFileSave",
+      "description": "Monitors Laravel API changes and automatically runs Postman collection tests",
+      "matcher": "\\.(php|json|yaml|yml)$",
+      "action": {
+        "type": "agent",
+        "prompt": "Laravel API code or configuration has been modified. Please retrieve the contents of the .postman.json file. If the file does not exist or is empty, create a Postman collection for the Laravel API. If it exists, get the collection ID and run the collection, showing me the results and propose fixes for any errors found."
+      }
+    }
+  ]
+}
